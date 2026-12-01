@@ -1,3 +1,4 @@
+
 package ud3.ej3;
 
 import java.io.BufferedReader;
@@ -20,25 +21,81 @@ public class Cliente {
 
             String mensaje;
             String respuesta;
-
+            String opcion;
             do {
-                System.out.print("Introduce comando: ");
-                mensaje = teclado.nextLine();
 
-                // Enviar petición al servidor
-                salida.println(mensaje);
+                System.out.println("\n--- MENU ---");
+                System.out.println("1. Saludo");
+                System.out.println("2. Saludo personalizado");
+                System.out.println("3. Calculadora");
+                System.out.println("4. Enviar mensajes");
+                System.out.println("5. Salir");
+                System.out.print("Elige una opción: ");
 
-                // Recibir respuesta
-                respuesta = entrada.readLine();
+                opcion = teclado.nextLine();
 
-                if (respuesta == null) {
-                    System.out.println("Servidor desconectado");
-                    break;
+                switch (opcion) {
+
+                    case "1":
+                        mensaje = "HOLA";
+                        salida.println(mensaje);
+                        System.out.println("Servidor: " + entrada.readLine());
+                        break;
+
+                    case "2":
+
+                        System.out.print("Introduce tu nombre: ");
+                        String nombre = teclado.nextLine();
+
+                        System.out.print("Introduce tu edad: ");
+                        int edad = Integer.parseInt(teclado.nextLine());
+
+                        salida.println("SALUDO " + nombre + " " + edad);
+
+                        System.out.println("Respuesta: " + entrada.readLine());
+                        break;
+
+                    case "3":
+
+                        System.out.print("Primer número: ");
+                        int n1 = Integer.parseInt(teclado.nextLine());
+
+                        System.out.print("Segundo número: ");
+                        int n2 = Integer.parseInt(teclado.nextLine());
+
+                        salida.println("SUMA " + n1 + " " + n2);
+
+                        System.out.println("Resultado recibido: " + entrada.readLine());
+                        break;
+
+                    case "4":
+
+                        do {
+
+                            System.out.print("Introduce mensaje: ");
+                            mensaje = teclado.nextLine();
+
+                            salida.println(mensaje);
+
+                            respuesta = entrada.readLine();
+
+                            System.out.println("Servidor: " + respuesta);
+
+                        } while (!mensaje.equalsIgnoreCase("FIN"));
+
+                        break;
+
+                    case "5":
+
+                        salida.println("FIN");
+                        System.out.println("Servidor: " + entrada.readLine());
+                        break;
+
+                    default:
+                        System.out.println("Opción no válida");
                 }
 
-                System.out.println("Servidor: " + respuesta);
-
-            } while (!mensaje.trim().equalsIgnoreCase("FIN"));
+            } while (!opcion.equals("5"));
         }
 
         System.out.println("Cliente finalizado");

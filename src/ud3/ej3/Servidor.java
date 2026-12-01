@@ -1,3 +1,4 @@
+
 package ud3.ej3;
 
 import java.io.BufferedReader;
@@ -29,7 +30,7 @@ public class Servidor {
                     System.out.println("Recibido: " + mensaje);
 
                     // Separar el comando de sus parámetros
-                    String[] partes = mensaje.trim().split("\\s+", 2);
+                    String[] partes = mensaje.trim().split("\\s+");
                     String comando = partes[0].toUpperCase();
 
                     switch (comando) {
@@ -38,20 +39,25 @@ public class Servidor {
                             salida.println("Hola, cliente");
                             break;
 
+                        case "SALUDO":
+
+                            String nombre = partes[1];
+                            int edad = Integer.parseInt(partes[2]);
+
+                            salida.println("Hola " + nombre + ", tienes " + edad + " años.");
+                            break;
 
                         case "SUMA":
-                            if (!(partes.length < 3)) {
-                                try {
-                                    int n1 = Integer.parseInt(partes[1]);
-                                    int n2 = Integer.parseInt(partes[2]);
 
-                                    salida.println(n1+n2);
-                                    break;
-                                } catch (NumberFormatException e) {
-                                    System.out.println("ERROR: Alguno de los parámetros no es entero");
-                                }
+                            int n1 = Integer.parseInt(partes[1]);
+                            int n2 = Integer.parseInt(partes[2]);
 
-                            }
+                            salida.println(n1 + n2);
+                            break;
+
+                        case "FIN":
+                            salida.println("Conexión finalizada");
+                            break;
 
                         default:
                             salida.println("ERROR: Comando no reconocido");
